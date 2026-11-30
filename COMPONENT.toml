@@ -1,0 +1,9 @@
+[component]
+name = "arch-rebuild"
+version = "0.1.0"
+description = "SigmaOS arch-rebuild component - Arch rebuild database tool for dependency tracking"
+license = "GPL-3.0-or-later"
+category = "Packaging"
+keywords = ["arch", "rebuild", "dependency", "graph", "tracking"]
+homepage = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-rebuild"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch-rebuild.git"
