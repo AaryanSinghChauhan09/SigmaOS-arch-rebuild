@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-rebuild/target/debug/sigmaos-arch-rebuild: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-rebuild/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-rebuild/src/main.rs
