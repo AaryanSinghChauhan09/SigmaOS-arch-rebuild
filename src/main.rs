@@ -4,31 +4,31 @@ use std::env;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.is_empty() {
-        eprintln!("usage: sigmaos-arch-rebuild <command>");
+        eprintln!("usage: sigmaos-rebuild-db <command>");
         eprintln!("commands: add remove dependents dependencies chain cycles stats save load");
         return Ok(());
     }
 
-    let mut db = sigmaos_arch_rebuild::RebuildDatabase::new();
+    let mut db = sigmaos_rebuild_db::RebuildDatabase::new();
 
     match args[0].as_str() {
         "add" => {
             if args.len() != 3 {
-                return Err("usage: sigmaos-arch-rebuild add <from> <to>".into());
+                return Err("usage: sigmaos-rebuild-db add <from> <to>".into());
             }
             db.add_dependency(&args[1], &args[2])?;
             println!("dependency added: {} -> {}", args[1], args[2]);
         }
         "remove" => {
             if args.len() != 3 {
-                return Err("usage: sigmaos-arch-rebuild remove <from> <to>".into());
+                return Err("usage: sigmaos-rebuild-db remove <from> <to>".into());
             }
             db.graph.remove_edge(&args[1], &args[2]);
             println!("dependency removed: {} -> {}", args[1], args[2]);
         }
         "dependents" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-rebuild dependents <package>".into());
+                return Err("usage: sigmaos-rebuild-db dependents <package>".into());
             }
             let deps = db.graph.get_dependents(&args[1]);
             for d in &deps {
@@ -38,7 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "dependencies" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-rebuild dependencies <package>".into());
+                return Err("usage: sigmaos-rebuild-db dependencies <package>".into());
             }
             let deps = db.graph.get_dependencies(&args[1]);
             for d in &deps {
@@ -48,7 +48,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "chain" => {
             if args.len() != 2 {
-                return Err("usage: sigmaos-arch-rebuild chain <package>".into());
+                return Err("usage: sigmaos-rebuild-db chain <package>".into());
             }
             let chain = db.graph.find_rebuild_chain(&args[1]);
             for pkg in &chain {
@@ -71,13 +71,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("nodes: {}, edges: {}", nodes, edges);
         }
         "save" => {
-            let path = sigmaos_arch_rebuild::RebuildDatabase::state_path();
+            let path = sigmaos_rebuild_db::RebuildDatabase::state_path();
             db.save_to(&path)?;
             println!("database saved to {}", path.display());
         }
         "load" => {
-            let path = sigmaos_arch_rebuild::RebuildDatabase::state_path();
-            db = sigmaos_arch_rebuild::RebuildDatabase::load_from(&path)?;
+            let path = sigmaos_rebuild_db::RebuildDatabase::state_path();
+            db = sigmaos_rebuild_db::RebuildDatabase::load_from(&path)?;
             let (nodes, edges) = db.graph.stats();
             println!(
                 "database loaded from {} ({} nodes, {} edges)",

@@ -1,16 +1,16 @@
 [package]
-name = "sigmaos_arch_rebuild"
+name = "sigmaos_rebuild_db"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS arch-rebuild component - Arch rebuild database tool for dependency tracking"
+description = "SigmaOS rebuild-db component - SigmaOS rebuild database tool for dependency tracking"
 
 [lib]
-name = "sigmaos_arch_rebuild"
+name = "sigmaos_rebuild_db"
 path = "src/lib.rs"
 
 [[bin]]
-name = "sigmaos-arch-rebuild"
+name = "sigmaos-rebuild-db"
 path = "src/main.rs"
 
 [dependencies]

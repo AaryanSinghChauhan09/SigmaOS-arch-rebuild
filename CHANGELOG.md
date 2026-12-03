@@ -3,4 +3,4 @@
 ## [0.1.0] - 2026-12-02
 
 ### Added
-- Initial SigmaOS SigmaOS-arch-rebuild component
+- Initial SigmaOS SigmaOS-rebuild-db component

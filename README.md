@@ -1,6 +1,6 @@
-# SigmaOS-arch-rebuild
+# SigmaOS-rebuild-db
 
-SigmaOS arch-rebuild component - Arch rebuild database tool for dependency tracking.
+SigmaOS rebuild-db component - SigmaOS rebuild database tool for dependency tracking.
 
 ## Features
 
@@ -9,7 +9,7 @@ SigmaOS arch-rebuild component - Arch rebuild database tool for dependency track
 - Forward dependency lookup (find dependencies)
 - Rebuild chain calculation (transitive dependents)
 - Cycle detection in dependency graph
-- JSON persistence at `$XDG_STATE_HOME/sigmaos/arch-rebuild.json`
+- JSON persistence at `$XDG_STATE_HOME/sigmaos/rebuild-db.json`
 
 ## Build & Test
 
@@ -23,15 +23,15 @@ cargo fmt --check
 ## CLI Usage
 
 ```sh
-sigmaos-arch-rebuild add <from> <to>
-sigmaos-arch-rebuild remove <from> <to>
-sigmaos-arch-rebuild dependents <package>
-sigmaos-arch-rebuild dependencies <package>
-sigmaos-arch-rebuild chain <package>
-sigmaos-arch-rebuild cycles
-sigmaos-arch-rebuild stats
-sigmaos-arch-rebuild save
-sigmaos-arch-rebuild load
+sigmaos-rebuild-db add <from> <to>
+sigmaos-rebuild-db remove <from> <to>
+sigmaos-rebuild-db dependents <package>
+sigmaos-rebuild-db dependencies <package>
+sigmaos-rebuild-db chain <package>
+sigmaos-rebuild-db cycles
+sigmaos-rebuild-db stats
+sigmaos-rebuild-db save
+sigmaos-rebuild-db load
 ```
 
 ## License

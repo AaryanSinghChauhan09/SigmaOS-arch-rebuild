@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-arch-rebuild
+# AGENTS.md — SigmaOS-rebuild-db
 
 Machine-readable rules for AI agents working in this repository.
 
@@ -25,7 +25,7 @@ cargo fmt --check
 ## Current Working & Connection Status
 
 **Status**: Stable and operational
-**Purpose**: Arch rebuild database for dependency tracking and rebuild chain calculation
+**Purpose**: SigmaOS rebuild database for dependency tracking and rebuild chain calculation
 **Interconnects with**:
 - SigmaOS-pacman (dependency graph queries)
 - SigmaOS-pacsearch (package reverse dependency lookup)
@@ -35,7 +35,7 @@ cargo fmt --check
 ## AI Agent Rules for Future Development
 
 1. **Architecture**: Maintain dependency graph with cycle detection and transitive closure
-2. **Testing**: Add integration tests with real Arch package dependency trees
+2. **Testing**: Add integration tests with real SigmaOS package dependency trees
 3. **Performance**: Optimize for large dependency graphs (100k+ packages)
 4. **Security**: Validate dependency chains to prevent dependency confusion attacks
 5. **Interconnectivity**: Integrate with SigmaOS-pacman for automatic rebuild planning
@@ -43,6 +43,6 @@ cargo fmt --check
 ## Inspiration from Open Source Components
 
 Architecture inspired by:
-- Arch Linux rebuild database (dependency tracking)
+- SigmaOS rebuild database (dependency tracking)
 - Debian BTS (Binary Transparency System)
 - Nix dependency resolution (DAG-based rebuilding)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS arch-rebuild - Arch rebuild database tool for dependency tracking.
+//! SigmaOS rebuild-db - SigmaOS rebuild database tool for dependency tracking.
 #![forbid(unsafe_code)]
 
 use serde::{Deserialize, Serialize};
@@ -201,7 +201,7 @@ impl RebuildDatabase {
                 p.push(".local/state");
                 p
             });
-        base.join("sigmaos/arch-rebuild.json")
+        base.join("sigmaos/rebuild-db.json")
     }
 
     pub fn save_to(&self, path: &PathBuf) -> Result<(), String> {
@@ -304,7 +304,7 @@ mod tests {
     fn test_persistence() {
         let mut db = RebuildDatabase::new();
         db.add_dependency("a", "b").unwrap();
-        let path = PathBuf::from("/tmp/test-arch-rebuild.json");
+        let path = PathBuf::from("/tmp/test-rebuild-db.json");
         db.save_to(&path).unwrap();
         let db2 = RebuildDatabase::load_from(&path).unwrap();
         assert_eq!(db2.graph.edges.len(), 1);
